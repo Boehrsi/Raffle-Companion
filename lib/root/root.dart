@@ -22,29 +22,20 @@ class Root extends StatefulWidget {
   State<Root> createState() => _RootState();
 }
 
-class _RootState extends State<Root> with WindowListener {
+class _RootState extends State<Root> {
   int _pageIndex = NavigationPage.entries.key;
+  int? _windowListenerId;
 
   @override
   void initState() {
-    windowManager.addListener(this);
+    _setupWindowResizeListener();
     super.initState();
   }
 
   @override
   void dispose() {
-    windowManager.removeListener(this);
+    _teardownWindowResizeListener();
     super.dispose();
-  }
-
-  @override
-  void onWindowResize() async {
-    await windowManager.getSize().then((size) {
-      final safeContext = context;
-      if (safeContext.mounted) {
-        safeContext.read<RootBloc>().add(SetSize(size));
-      }
-    });
   }
 
   @override
@@ -110,5 +101,20 @@ class _RootState extends State<Root> with WindowListener {
         );
       },
     );
+  }
+
+  void _setupWindowResizeListener() {
+    _windowListenerId = WindowManager.instance.getCurrent()?.addListener((event) async {
+      if (event is WindowResizedEvent) {
+        context.read<RootBloc>().add(SetSize(event.newSize.toSize()));
+      }
+    });
+  }
+
+  void _teardownWindowResizeListener() {
+    final windowListenerId = _windowListenerId;
+    if (windowListenerId != null) {
+      WindowManager.instance.getCurrent()?.removeListener(windowListenerId);
+    }
   }
 }

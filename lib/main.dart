@@ -16,7 +16,6 @@ import 'settings/settings_cubit.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await windowManager.ensureInitialized();
   await EasyLocalization.ensureInitialized();
   await setupData();
   await prepareFiles();
@@ -24,18 +23,7 @@ void main() async {
   final cubit = RootBloc()..add(LoadRoot());
   cubit.stream.listen((event) {
     if (event is RootSuccess) {
-      WindowOptions windowOptions = WindowOptions(
-        minimumSize: kMinimumSize,
-        size: cubit.size,
-        center: true,
-        title: kTextAppName,
-        titleBarStyle: TitleBarStyle.hidden,
-      );
-
-      windowManager.waitUntilReadyToShow(windowOptions, () async {
-        await windowManager.show();
-        await windowManager.focus();
-      });
+      _setupWindow(cubit);
 
       runApp(
         EasyLocalization(
@@ -49,6 +37,19 @@ void main() async {
       );
     }
   });
+}
+
+void _setupWindow(RootBloc cubit) {
+  final window = WindowManager.instance.getCurrent();
+  if (window == null) return;
+
+  window.title = kTextAppName;
+  window.setSize(cubit.size.toNative(), false);
+  window.minimumSize = kMinimumSize.toNative();
+  window.titleBarStyle = TitleBarStyle.hidden;
+  window.center();
+  window.show();
+  window.focus();
 }
 
 class RaffleCompanion extends StatelessWidget {

@@ -11,6 +11,8 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
+  flutter_web_plugins:
+    sdk: flutter
   bloc_concurrency: ^0.3.0
   easy_localization: ^3.0.8
   fluent_ui: ^4.17.0
@@ -22,9 +24,8 @@ dependencies:
   sprintf: ^7.0.0
   url_launcher: ^6.3.3
   window_manager: ^0.7.0
+  url_launcher_web: any
 
-  flutter_web_plugins:
-    sdk: flutter
 dev_dependencies:
   flutter_test:
     sdk: flutter
