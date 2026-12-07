@@ -23,7 +23,7 @@ dependencies:
   path_provider: ^2.1.6
   sprintf: ^7.0.0
   url_launcher: ^6.3.3
-  window_manager: ^0.7.0
+  window_manager: ^0.7.2
   url_launcher_web: any
 
 dev_dependencies:
